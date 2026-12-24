@@ -23,7 +23,7 @@ const LoginPage = () => {
     try {
       const response = await api.post("/auth/login", form);
       saveLogin(response.data);
-      navigate("/account");
+      navigate("/dashboard");
     } catch (requestError) {
       setError(requestError.response?.data?.message || "Could not connect to the server. Please try again.");
     } finally {

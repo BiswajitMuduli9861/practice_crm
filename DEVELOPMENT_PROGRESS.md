@@ -1,8 +1,8 @@
-﻿# DEVELOPMENT_PROGRESS.md
+# DEVELOPMENT_PROGRESS.md
 
 ## Project Status
 
-**Status:** Phase 1 authentication implemented; frontend build verified. Live API verification is pending a MongoDB connection.
+**Status:** Dashboard UI and summary API implemented; frontend build and mocked browser rendering pass. Live API/database verification is pending MongoDB configuration.
 
 This file is the source of truth for implementation progress. Update it whenever meaningful work is completed.
 
@@ -50,10 +50,10 @@ This file is the source of truth for implementation progress. Update it whenever
 ## 5. CRM Features
 
 ### Dashboard
-- [ ] Dashboard UI
-- [ ] Dashboard API
-- [ ] Summary cards
-- [ ] Pipeline overview
+- [x] Dashboard UI
+- [x] Dashboard API (`GET /api/dashboard/summary`, bearer token required)
+- [x] Summary cards (leads, customers, open deals, won revenue)
+- [x] Pipeline overview (deal counts by stage)
 
 ### Leads
 - [ ] Lead model
@@ -125,18 +125,21 @@ Implemented endpoints (live database verification is pending):
 | POST | `/api/auth/login` | Verify credentials and return safe user details plus JWT | Implemented; live DB check pending |
 | GET | `/api/auth/me` | Return authenticated user; requires bearer token | Implemented; live DB check pending |
 | GET | `/api/health` | Basic API process health response | Implemented |
+| GET | `/api/dashboard/summary` | Return owner-scoped summary cards and deal-stage counts; requires bearer token | Implemented; live DB check pending |
 ## 9. Database Models
 
 `User`: `name`, normalized unique `email`, hashed `password` (excluded from normal queries), and `role` (`Admin`, `Sales Manager`, or `Sales Executive`; default `Sales Executive`). Timestamps are enabled. Public registration does not accept a role.
+
+Dashboard data models added: `Lead` and `Customer` records include `createdBy`; `Deal` includes `stage`, `expectedRevenue`, and `createdBy`. The dashboard counts only records created by the authenticated user. Deal stages are `New`, `Contacted`, `Qualified`, `Proposal`, `Negotiation`, `Won`, and `Lost`.
 
 Record model names, important fields, and relationships here after implementation.
 
 ## 10. Modified / Created Files
 
 ### Documentation
-- `AGENTS.md` â€” coding instructions for AI agents.
-- `PROJECT_CONTEXT.md` â€” project overview, proposed modules, and technical decisions.
-- `DEVELOPMENT_PROGRESS.md` â€” implementation checklist and handoff status.
+- `AGENTS.md` — coding instructions for AI agents.
+- `PROJECT_CONTEXT.md` — project overview, proposed modules, and technical decisions.
+- `DEVELOPMENT_PROGRESS.md` — implementation checklist and handoff status.
 
 ### Application files
 - `package.json`, `.gitignore`
@@ -178,6 +181,44 @@ Before writing code:
 6. Explain major changes and affected files before implementing them.
 7. After implementation, explain the backend request flow in simple language.
 8. Update this progress file with completed work, modified files, tests, remaining tasks, and known issues.
+
+## 14. Dashboard Phase Implementation (2026-12-24)
+
+### Completed
+
+- Replaced the old account-only content in `client/src/pages/DashBoard.jsx` with a dashboard page, including summary cards, pipeline stage counts, loading/error states, and empty-pipeline messaging.
+- Added protected `GET /api/dashboard/summary`. It counts leads/customers and reads deals created by the signed-in user, returning open deal count, won revenue, and counts/percentages for each pipeline stage.
+- Added minimal `Lead`, `Customer`, and `Deal` schemas as dashboard data sources. No CRUD APIs or pages for those modules were added.
+- Updated successful login/registration navigation to `/dashboard`; `/account` redirects to the new route when signed in and to login otherwise.
+- Added responsive dashboard styles. No new dependencies were added.
+
+### Verification
+
+- Frontend production build passed: `npm.cmd run build --prefix client` (Vite 6.4.6).
+- Browser checks passed with mocked auth and dashboard API responses: the dashboard rendered all four cards and all seven pipeline stages, and the zero-deal response showed the empty-pipeline message.
+- Backend syntax check passed for all 12 server source JavaScript files.
+- Live API/database verification remains pending: no `server/.env` or MongoDB service is configured. The browser check used mocked responses and does not verify database query behavior.
+- Existing React Router future-compatibility warnings remain; they are not build/runtime errors.
+
+### Files modified / created
+
+- Modified: `client/index.html`, `client/src/App.jsx`, `client/src/pages/DashBoard.jsx`, `client/src/pages/LoginPage.jsx`, `client/src/pages/RegisterPage.jsx`, `client/src/styles.css`, `server/server.js`, `DEVELOPMENT_PROGRESS.md`, `PROJECT_CONTEXT.md`.
+- Created: `server/controllers/dashboardController.js`, `server/models/Customer.js`, `server/models/Deal.js`, `server/models/Lead.js`, `server/routes/dashboardRoutes.js`.
+
+### Request flow (Dashboard)
+
+1. After login or registration, React navigates to `/dashboard`; `ProtectedRoute` requires a signed-in user.
+2. `DashBoard.jsx` sends `GET /api/dashboard/summary` with the stored bearer token.
+3. `dashboardRoutes.js` runs `requireAuthentication` before `getDashboardSummary`.
+4. The controller uses the authenticated user's ID as a `createdBy` filter, counts their leads and customers, and reads their deals.
+5. The controller calculates open deals, won revenue, and counts for each pipeline stage, then returns HTTP `200` with `{ success, message, summary }`. Database errors return HTTP `500` with a safe error message.
+6. React displays the returned values in summary cards and the pipeline overview. If there is no data, metrics are zero and the pipeline shows an empty state.
+
+### Remaining issues
+
+- Configure MongoDB and `server/.env`, then verify the API against real records and confirm final schema/data conventions before adding CRUD operations.
+- Currency is currently displayed as USD in the dashboard UI; confirm the desired currency before using real revenue data.
+- Do not start Leads, Customers, Deals CRUD, or another CRM module until requested.
 
 
 
