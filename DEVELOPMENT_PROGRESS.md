@@ -144,7 +144,7 @@ Record model names, important fields, and relationships here after implementatio
 - `client/src/App.jsx`, `client/src/main.jsx`, `client/src/styles.css`
 - `client/src/api/axios.js`, `client/src/context/AuthContext.jsx`
 - `client/src/components/AuthLayout.jsx`, `client/src/components/ProtectedRoute.jsx`
-- `client/src/pages/LoginPage.jsx`, `client/src/pages/RegisterPage.jsx`, `client/src/pages/AccountPage.jsx`
+- `client/src/pages/LoginPage.jsx`, `client/src/pages/RegisterPage.jsx`, `client/src/pages/DashBoard.jsx`
 - `server/package.json`, `server/package-lock.json`, `server/.env.example`, `server/server.js`
 - `server/config/db.js`, `server/controllers/authController.js`, `server/middleware/authMiddleware.js`
 - `server/models/User.js`, `server/routes/authRoutes.js`, `server/utils/createToken.js`
@@ -178,5 +178,6 @@ Before writing code:
 6. Explain major changes and affected files before implementing them.
 7. After implementation, explain the backend request flow in simple language.
 8. Update this progress file with completed work, modified files, tests, remaining tasks, and known issues.
+
 
 
