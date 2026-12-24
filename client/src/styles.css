@@ -80,3 +80,58 @@ h1, h2, p { margin-top: 0; }
   .user-details { flex-wrap: wrap; }
   .role-pill { margin-left: 53px; }
 }
+
+.dashboard-page { min-height: 100vh; background: #f5f7fb; }
+.dashboard-header { display: flex; height: 76px; align-items: center; justify-content: space-between; padding: 0 7%; border-bottom: 1px solid var(--line); background: #fff; }
+.dashboard-account { display: flex; align-items: center; gap: 17px; }
+.dashboard-user-name { color: #536075; font-size: 11px; }
+.dashboard-content { max-width: 1180px; margin: 0 auto; padding: 47px 30px 60px; }
+.dashboard-heading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 29px; }
+.dashboard-heading h1 { margin-bottom: 8px; font-family: "Manrope", sans-serif; font-size: clamp(26px, 3vw, 34px); letter-spacing: -1.2px; }
+.dashboard-date { padding-bottom: 5px; color: var(--muted); font-size: 11px; }
+.summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.summary-card { min-height: 172px; padding: 19px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 7px 20px #24365b06; }
+.summary-icon { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 8px; font-size: 12px; font-weight: 700; }
+.leads-icon { color: #4967c4; background: #edf1ff; }
+.customers-icon { color: #34866c; background: #eaf7f1; }
+.deals-icon { color: #a76a2e; background: #fff3e8; }
+.revenue-icon { color: #8059af; background: #f3edfb; }
+.summary-card > p { margin: 16px 0 5px; color: var(--muted); font-size: 11px; }
+.summary-card > strong { display: block; color: var(--ink); font-family: "Manrope", sans-serif; font-size: 25px; letter-spacing: -.7px; }
+.summary-note { display: block; margin-top: 5px; color: #9aa4b2; font-size: 9px; }
+.pipeline-card { margin-top: 20px; padding: 25px 27px 28px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 7px 20px #24365b06; }
+.pipeline-heading { display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid #eff1f5; }
+.pipeline-heading .eyebrow { margin-bottom: 7px; }
+.pipeline-heading h2 { margin-bottom: 0; font-family: "Manrope", sans-serif; font-size: 18px; letter-spacing: -.5px; }
+.pipeline-total { color: var(--muted); font-size: 10px; }
+.pipeline-list { display: flex; flex-direction: column; gap: 18px; padding-top: 22px; }
+.pipeline-row { display: grid; grid-template-columns: 105px minmax(50px, 1fr) 28px; align-items: center; gap: 14px; }
+.pipeline-stage-name { color: #536075; font-size: 11px; }
+.pipeline-track { height: 8px; overflow: hidden; border-radius: 8px; background: #f0f2f6; }
+.pipeline-bar { display: block; height: 100%; min-width: 0; border-radius: inherit; background: #6683df; transition: width .25s ease; }
+.stage-contacted { background: #59a9a1; }
+.stage-qualified { background: #71a975; }
+.stage-proposal { background: #d3a44e; }
+.stage-negotiation { background: #d17c58; }
+.stage-won { background: #538b73; }
+.stage-lost { background: #b9757c; }
+.pipeline-count { color: #748094; font-size: 10px; text-align: right; }
+.dashboard-empty, .dashboard-message { margin: 0; padding: 25px 0 5px; color: var(--muted); font-size: 12px; }
+.dashboard-message { text-align: center; }
+
+@media (max-width: 850px) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .dashboard-header { height: 66px; padding: 0 20px; }
+  .dashboard-user-name { display: none; }
+  .dashboard-content { padding: 35px 20px 45px; }
+  .dashboard-heading { align-items: flex-start; gap: 12px; }
+  .dashboard-date { max-width: 92px; text-align: right; }
+  .summary-grid { gap: 10px; }
+  .summary-card { min-height: 158px; padding: 15px; }
+  .summary-card > strong { font-size: 21px; }
+  .pipeline-card { padding: 21px 17px 24px; }
+  .pipeline-row { grid-template-columns: 82px minmax(30px, 1fr) 22px; gap: 9px; }
+}

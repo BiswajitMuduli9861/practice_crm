@@ -206,6 +206,7 @@ Error response:
 | Authentication | Implemented with bcryptjs, JWT, and browser localStorage token storage |
 | CRM roles | `Admin`, `Sales Manager`, and `Sales Executive`; public registration defaults to Sales Executive so users cannot self-assign elevated roles |
 | CRM modules | Initial scope proposed above; confirm before expanding |
+| Dashboard summary | Implemented at `GET /api/dashboard/summary`; bearer token required and returned counts are scoped to records whose `createdBy` matches the authenticated user |
 
 ## 12. Phase 1 Authentication APIs
 
@@ -216,6 +217,14 @@ Error response:
 | GET | `/api/auth/me` | Return the current user's safe profile | Bearer token required |
 
 Registration and login responses omit the password. API request flow is route → controller → User model → JSON response; `/me` adds authentication middleware before its controller.
+
+## 13. Dashboard Summary API
+
+| Method | Endpoint | Purpose | Access |
+|---|---|---|---|
+| GET | `/api/dashboard/summary` | Return lead/customer counts, open deals, won revenue, and deal counts across the sales pipeline | Bearer token required |
+
+The dashboard currently uses minimal `Lead`, `Customer`, and `Deal` models, each scoped by `createdBy`. Deal stages are `New`, `Contacted`, `Qualified`, `Proposal`, `Negotiation`, `Won`, and `Lost`. No CRUD endpoints for those models are implemented in this phase.
 
 ## 11. Important Notes for AI Agents
 
